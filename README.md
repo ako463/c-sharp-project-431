@@ -18,11 +18,18 @@
 ```bash
 git clone https://github.com/ako463/c-sharp-project-431.git
 cd c-sharp-project-431
+make setup
 ```
 
 ## Использование
 
+Запустите игру командой
+```bash
+make run-dist
+```
+
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+[![Пример игры](https://asciinema.org/a/XOziwy6NlUBGIMlp.svg)](https://asciinema.org/a/XOziwy6NlUBGIMlp)
 
 ---
 
