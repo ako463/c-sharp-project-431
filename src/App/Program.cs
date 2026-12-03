@@ -2,4 +2,31 @@
 
 using App;
 
-Cli.Greet();
+Console.Write(
+    "Please enter the game number and press Enter.\n"
+        + "1 - Greet\n2 - Even\n0 - Exit\nYour choice: "
+);
+
+try
+{
+    string? userInput = Console.ReadLine();
+
+    int gameNumber = Convert.ToInt32(userInput);
+
+    switch (gameNumber)
+    {
+        case 1:
+            Cli.Greet();
+            break;
+        case 2:
+            Even.Play();
+            break;
+        case 0:
+        default:
+            return;
+    }
+}
+catch (Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}
