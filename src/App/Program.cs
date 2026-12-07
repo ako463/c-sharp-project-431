@@ -4,7 +4,7 @@ using App;
 
 Console.Write(
     "Please enter the game number and press Enter.\n"
-        + "1 - Greet\n2 - Even\n0 - Exit\nYour choice: "
+        + "1 - Greet\n2 - Even\n3 - Calc\n0 - Exit\nYour choice: "
 );
 
 try
@@ -20,6 +20,9 @@ try
             break;
         case 2:
             Even.Play();
+            break;
+        case 3:
+            Calc.Play();
             break;
         case 0:
         default:
