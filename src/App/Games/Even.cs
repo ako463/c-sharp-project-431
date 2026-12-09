@@ -18,7 +18,7 @@ public class Even
             int number = random.Next(maxRandomValue);
 
             Engine.PrintQuestion(number.ToString());
-            
+
             string? answer = Engine.GetAnswer();
             string correctAnswer = GetCorrectAnswerForEven(number);
 

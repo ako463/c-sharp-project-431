@@ -21,7 +21,7 @@ public class Calc
 
             string question = $"{number1} {sign} {number2}";
             Engine.PrintQuestion(question);
-            
+
             string? answer = Engine.GetAnswer();
             string correctAnswer = GetCorrectAnswer(number1, number2, sign);
 
@@ -52,7 +52,10 @@ public class Calc
             0 => '+',
             1 => '-',
             2 => '*',
-            _ => throw new ArgumentOutOfRangeException(nameof(value), $"Not expected sign value: {value}"),
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(value),
+                $"Not expected sign value: {value}"
+            ),
         };
     }
 
@@ -63,7 +66,7 @@ public class Calc
             '+' => number1 + number2,
             '-' => number1 - number2,
             '*' => number1 * number2,
-            _ => throw new ArgumentOutOfRangeException(nameof(sign), $"Not expected sign: {sign}"),            
+            _ => throw new ArgumentOutOfRangeException(nameof(sign), $"Not expected sign: {sign}"),
         };
 
         return returnValue.ToString();

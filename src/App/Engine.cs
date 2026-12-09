@@ -31,12 +31,13 @@ public class Engine
 
     public static void PrintCorrectAnswer() => Console.WriteLine("Correct!");
 
-    public static void PrintWrontAnswer(string? answer, string correctAnswer, string? playerName) 
-        => Console.WriteLine(
-                    $"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.\nLet's try again, {playerName}!"
-                );
+    public static void PrintWrontAnswer(string? answer, string correctAnswer, string? playerName) =>
+        Console.WriteLine(
+            $"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.\nLet's try again, {playerName}!"
+        );
 
-    public static void PrintCongratulations(string? playerName) => Console.WriteLine($"Congratulations, {playerName}!");
+    public static void PrintCongratulations(string? playerName) =>
+        Console.WriteLine($"Congratulations, {playerName}!");
 
     public static void Play()
     {
