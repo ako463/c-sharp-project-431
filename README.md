@@ -29,8 +29,8 @@ make run-dist
 ```
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-[![Пример игры](https://asciinema.org/a/XOziwy6NlUBGIMlp.svg)](https://asciinema.org/a/XOziwy6NlUBGIMlp)
-
+[![Пример игры Even](https://asciinema.org/a/XOziwy6NlUBGIMlp.svg)](https://asciinema.org/a/XOziwy6NlUBGIMlp)
+[![Пример игры GCD](https://asciinema.org/a/YGNuglQyQI3Xb1wN.svg)](https://asciinema.org/a/YGNuglQyQI3Xb1wN)
 ---
 
 <details>
