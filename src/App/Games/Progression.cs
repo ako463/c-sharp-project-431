@@ -50,7 +50,7 @@ public class Progression
 
     private static int[] GenerateProgression(Random random, int progressionLength)
     {
-        int minRandomValue = 0;
+        int minRandomValue = 1;
         int maxStartValue = 20;
         int maxStep = 10;
         int startValue = GetValue(random, minRandomValue, maxStartValue);
