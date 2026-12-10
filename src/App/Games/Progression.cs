@@ -67,11 +67,10 @@ public class Progression
 
     private static string GenerateQuestion(int[] progression, int missingValueIndex)
     {
-        string missingValue = $"{progression[missingValueIndex]}";
-        string progressionStr = string.Join(' ', progression);
-        progressionStr = progressionStr.Replace(missingValue, "..");
+        string[] progressionStr = progression.Select(x => x.ToString()).ToArray();
+        progressionStr[missingValueIndex] = "..";
 
-        return progressionStr;
+        return string.Join(' ', progressionStr);
     }
 
     private static string GetCorrectAnswer(int[] progression, int missingValueIndex)
