@@ -4,7 +4,7 @@ using App;
 
 Console.Write(
     "Please enter the game number and press Enter.\n"
-        + "1 - Greet\n2 - Even\n3 - Calc\n4 - GCD\n0 - Exit\nYour choice: "
+        + "1 - Greet\n2 - Even\n3 - Calc\n4 - GCD\n5 - Progression\n0 - Exit\nYour choice: "
 );
 
 try
@@ -26,6 +26,9 @@ try
             break;
         case 4:
             GCD.Play();
+            break;
+        case 5:
+            Progression.Play();
             break;
         case 0:
         default:
