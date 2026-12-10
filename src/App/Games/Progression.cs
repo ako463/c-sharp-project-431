@@ -21,7 +21,7 @@ public class Progression
                 minRandomProgressionLength,
                 maxRandomProgressionLength + 1
             );
-            int missingValueIndex = GetValue(random, 0, progressionLength + 1);
+            int missingValueIndex = GetValue(random, 0, progressionLength);
             int[] progression = GenerateProgression(random, progressionLength);
 
             string question = GenerateQuestion(progression, missingValueIndex);
@@ -66,7 +66,12 @@ public class Progression
     }
 
     private static string GenerateQuestion(int[] progression, int missingValueIndex)
-    {
+    {        
+        if (missingValueIndex >= progression.Length)
+        {
+            throw new InvalidOperationException($"Missing value index {missingValueIndex} out of bounds {progression.Length}");
+        }
+
         string[] progressionStr = progression.Select(x => x.ToString()).ToArray();
         progressionStr[missingValueIndex] = "..";
 
