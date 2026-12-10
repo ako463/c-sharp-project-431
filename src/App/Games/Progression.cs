@@ -19,7 +19,7 @@ public class Progression
             int progressionLength = GetValue(
                 random,
                 minRandomProgressionLength,
-                maxRandomProgressionLength
+                maxRandomProgressionLength + 1
             );
             int missingValueIndex = GetValue(random, 0, progressionLength + 1);
             int[] progression = GenerateProgression(random, progressionLength);
