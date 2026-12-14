@@ -22,14 +22,8 @@ public class Even
             string? answer = Engine.GetAnswer();
             string correctAnswer = GetCorrectAnswerForEven(number);
 
-            if (answer == correctAnswer)
+            if (!Engine.CheckAnswer(answer, correctAnswer, playerName))
             {
-                Engine.PrintCorrectAnswer();
-            }
-            else
-            {
-                Engine.PrintWrontAnswer(answer, correctAnswer, playerName);
-
                 return;
             }
         }

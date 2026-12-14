@@ -29,57 +29,29 @@ public class Engine
         return Console.ReadLine();
     }
 
-    public static void PrintCorrectAnswer() => Console.WriteLine("Correct!");
+    public static bool CheckAnswer(string? answer, string correctAnswer, string? playerName)
+    {
+        if (answer == correctAnswer)
+        {
+            PrintCorrectAnswer();
 
-    public static void PrintWrontAnswer(string? answer, string correctAnswer, string? playerName) =>
+            return true;
+        }
+        else
+        {
+            PrintWrongAnswer(answer, correctAnswer, playerName);
+
+            return false;
+        }
+    }
+
+    private static void PrintCorrectAnswer() => Console.WriteLine("Correct!");
+
+    private static void PrintWrongAnswer(string? answer, string correctAnswer, string? playerName) =>
         Console.WriteLine(
             $"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.\nLet's try again, {playerName}!"
         );
 
     public static void PrintCongratulations(string? playerName) =>
         Console.WriteLine($"Congratulations, {playerName}!");
-
-    public static void Play()
-    {
-        Greet();
-        string? playerName = AskForName();
-
-        int maxNumberOfLevels = 3;
-        int maxRandomValue = 1000;
-
-        Random random = new();
-
-        Console.WriteLine("Answer 'yes' if the number is even, otherwise answer 'no'.");
-
-        for (int level = 0; level < maxNumberOfLevels; level++)
-        {
-            int number = random.Next(maxRandomValue);
-
-            Console.WriteLine($"Question: {number}");
-            Console.Write($"Your answer: ");
-
-            string? answer = Console.ReadLine();
-            string correctAnswer = GetCorrectAnswerForEven(number);
-
-            if (answer == correctAnswer)
-            {
-                Console.WriteLine("Correct!");
-            }
-            else
-            {
-                Console.WriteLine(
-                    $"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.\nLet's try again, {playerName}!"
-                );
-
-                return;
-            }
-        }
-
-        Console.WriteLine($"Congratulations, {playerName}!");
-    }
-
-    private static string GetCorrectAnswerForEven(int number)
-    {
-        return number % 2 == 0 ? "yes" : "no";
-    }
 }

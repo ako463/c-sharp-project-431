@@ -27,14 +27,8 @@ public class GCD
             string? answer = Engine.GetAnswer();
             string correctAnswer = GetCorrectAnswer(gcd);
 
-            if (answer == correctAnswer)
+            if (!Engine.CheckAnswer(answer, correctAnswer, playerName))
             {
-                Engine.PrintCorrectAnswer();
-            }
-            else
-            {
-                Engine.PrintWrontAnswer(answer, correctAnswer, playerName);
-
                 return;
             }
         }
