@@ -1,0 +1,58 @@
+namespace App;
+
+public class Prime
+{
+    public static void Play()
+    {
+        Engine.Greet();
+        string? playerName = Engine.AskForName();
+
+        int maxRandomValue = 100;
+
+        Random random = new();
+
+        Console.WriteLine("Answer 'yes' if given number is prime. Otherwise answer 'no'.");
+
+        for (int level = 0; level < Engine.GetMaxNumberOfRounds(); level++)
+        {
+            int number = random.Next(maxRandomValue);
+            Engine.PrintQuestion(number.ToString());
+
+            string? answer = Engine.GetAnswer();
+            string correctAnswer = GetCorrectAnswer(number);
+
+            if (!Engine.CheckAnswer(answer, correctAnswer, playerName))
+            {
+                return;
+            }
+        }
+
+        Engine.PrintCongratulations(playerName);
+    }
+
+    private static string GetCorrectAnswer(int number)
+    {
+        return CheckForPrime(number) ? "yes" : "no";
+    }
+
+    private static bool CheckForPrime(int number)
+    {
+        if (number < 2)
+            return false;
+
+        if (number == 2)
+            return true;
+
+        if (number % 2 == 0)
+            return false;
+
+        int n = (int)Math.Sqrt(number);
+        for (int i = 3; i <= n; i++)
+        {
+            if (number % i == 0)
+                return false;
+        }
+
+        return true;
+    }
+}
