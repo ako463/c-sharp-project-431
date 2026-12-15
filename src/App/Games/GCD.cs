@@ -15,7 +15,7 @@ public class GCD
 
         Console.WriteLine("Find the greatest common divisor of given numbers.");
 
-        for (int level = 0; level < Engine.GetMaxNumberOfRounds(); level++)
+        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
         {
             int number1 = GetValue(random, 0, maxRandomValue);
             int gcd = GetValue(random, minRandomGcd, maxRandomGcd);

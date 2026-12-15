@@ -47,7 +47,11 @@ public class Engine
 
     private static void PrintCorrectAnswer() => Console.WriteLine("Correct!");
 
-    private static void PrintWrongAnswer(string? answer, string correctAnswer, string? playerName) =>
+    private static void PrintWrongAnswer(
+        string? answer,
+        string correctAnswer,
+        string? playerName
+    ) =>
         Console.WriteLine(
             $"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.\nLet's try again, {playerName}!"
         );

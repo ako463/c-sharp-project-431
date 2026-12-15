@@ -14,7 +14,7 @@ public class Progression
 
         Console.WriteLine("What number is missing in the progression?");
 
-        for (int level = 0; level < Engine.GetMaxNumberOfRounds(); level++)
+        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
         {
             int progressionLength = GetValue(
                 random,
@@ -60,10 +60,12 @@ public class Progression
     }
 
     private static string GenerateQuestion(int[] progression, int missingValueIndex)
-    {        
+    {
         if (missingValueIndex >= progression.Length)
         {
-            throw new InvalidOperationException($"Missing value index {missingValueIndex} out of bounds {progression.Length}");
+            throw new InvalidOperationException(
+                $"Missing value index {missingValueIndex} out of bounds {progression.Length}"
+            );
         }
 
         string[] progressionStr = progression.Select(x => x.ToString()).ToArray();

@@ -13,14 +13,14 @@ public class Even
 
         Console.WriteLine("Answer 'yes' if the number is even, otherwise answer 'no'.");
 
-        for (int level = 0; level < Engine.GetMaxNumberOfRounds(); level++)
+        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
         {
             int number = random.Next(maxRandomValue);
 
             Engine.PrintQuestion(number.ToString());
 
             string? answer = Engine.GetAnswer();
-            string correctAnswer = GetCorrectAnswerForEven(number);
+            string correctAnswer = GetCorrectAnswer(number);
 
             if (!Engine.CheckAnswer(answer, correctAnswer, playerName))
             {
@@ -31,7 +31,7 @@ public class Even
         Engine.PrintCongratulations(playerName);
     }
 
-    private static string GetCorrectAnswerForEven(int number)
+    private static string GetCorrectAnswer(int number)
     {
         return number % 2 == 0 ? "yes" : "no";
     }

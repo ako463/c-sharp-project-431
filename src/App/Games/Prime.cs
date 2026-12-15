@@ -13,7 +13,7 @@ public class Prime
 
         Console.WriteLine("Answer 'yes' if given number is prime. Otherwise answer 'no'.");
 
-        for (int level = 0; level < Engine.GetMaxNumberOfRounds(); level++)
+        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
         {
             int number = random.Next(maxRandomValue);
             Engine.PrintQuestion(number.ToString());

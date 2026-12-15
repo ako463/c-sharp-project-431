@@ -13,7 +13,7 @@ public class Calc
 
         Console.WriteLine("What is the result of the expression?");
 
-        for (int level = 0; level < Engine.GetMaxNumberOfRounds(); level++)
+        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
         {
             int number1 = GetValue(random, maxRandomValue);
             int number2 = GetValue(random, maxRandomValue);
