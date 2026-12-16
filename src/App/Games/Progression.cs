@@ -30,7 +30,7 @@ public class Progression
             string? answer = Engine.GetAnswer();
             string correctAnswer = GetCorrectAnswer(progression, missingValueIndex);
 
-            if (!Engine.CheckAnswer(answer, correctAnswer, playerName))
+            if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
             {
                 return;
             }

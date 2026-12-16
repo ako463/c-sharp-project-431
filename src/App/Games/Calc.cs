@@ -25,7 +25,7 @@ public class Calc
             string? answer = Engine.GetAnswer();
             string correctAnswer = GetCorrectAnswer(number1, number2, sign);
 
-            if (!Engine.CheckAnswer(answer, correctAnswer, playerName))
+            if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
             {
                 return;
             }

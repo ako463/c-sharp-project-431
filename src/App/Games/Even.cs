@@ -22,7 +22,7 @@ public class Even
             string? answer = Engine.GetAnswer();
             string correctAnswer = GetCorrectAnswer(number);
 
-            if (!Engine.CheckAnswer(answer, correctAnswer, playerName))
+            if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
             {
                 return;
             }

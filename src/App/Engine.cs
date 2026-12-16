@@ -29,7 +29,7 @@ public class Engine
         return Console.ReadLine();
     }
 
-    public static bool CheckAnswer(string? answer, string correctAnswer, string? playerName)
+    public static bool IsCorrectAnswer(string? answer, string correctAnswer, string? playerName)
     {
         if (answer == correctAnswer)
         {
