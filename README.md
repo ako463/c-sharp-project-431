@@ -35,6 +35,8 @@ make run-dist
 
 [![Пример игры Progression](https://asciinema.org/a/r0MC5Nn33OifwZXa.svg)](https://asciinema.org/a/r0MC5Nn33OifwZXa)
 
+[![Пример игры Prime](https://asciinema.org/a/WvH2E8XSe5MioUE0.svg)](https://asciinema.org/a/WvH2E8XSe5MioUE0)
+
 ---
 
 <details>
