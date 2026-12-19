@@ -7,8 +7,7 @@ public class GCD
         Engine.Greet();
         string? playerName = Engine.AskForName();
 
-        int minRandomGcd = 2;
-        int maxRandomGcd = 10;
+        int minRandomValue = 0;
         int maxRandomValue = 100;
 
         Random random = new();
@@ -17,15 +16,14 @@ public class GCD
 
         for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
         {
-            int number1 = GetValue(random, 0, maxRandomValue);
-            int gcd = GetValue(random, minRandomGcd, maxRandomGcd);
-            int number2 = number1 * gcd;
+            int number1 = GetValue(random, minRandomValue, maxRandomValue);
+            int number2 = GetValue(random, minRandomValue, maxRandomValue);
 
             string question = $"{number1} {number2}";
             Engine.PrintQuestion(question);
 
             string? answer = Engine.GetAnswer();
-            string correctAnswer = GetCorrectAnswer(gcd);
+            string correctAnswer = GetCorrectAnswer(number1, number2);
 
             if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
             {
@@ -39,8 +37,27 @@ public class GCD
     private static int GetValue(Random random, int minRandomValue, int maxRandomValue) =>
         random.Next(minRandomValue, maxRandomValue);
 
-    private static string GetCorrectAnswer(int gcd)
+    private static string GetCorrectAnswer(int number1, int number2)
     {
+        int gcd = CalculateGcd(number1, number2);
+
         return gcd.ToString();
+    }
+
+    private static int CalculateGcd(int number1, int number2)
+    {
+        if (number2 == 0)
+        {
+            return number1;
+        }
+
+        while (number2 != 0)
+        {
+            int temp = number2;
+            number2 = number1 % number2;
+            number1 = temp;
+        }
+
+        return number1;
     }
 }

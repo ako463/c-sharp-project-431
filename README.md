@@ -33,7 +33,7 @@ make run-dist
 
 [![Пример игры Calc](https://asciinema.org/a/BVLg4lFeDvwumFQx.svg)](https://asciinema.org/a/BVLg4lFeDvwumFQx)
 
-[![Пример игры GCD](https://asciinema.org/a/YGNuglQyQI3Xb1wN.svg)](https://asciinema.org/a/YGNuglQyQI3Xb1wN)
+[![Пример игры GCD](https://asciinema.org/a/0WDxV0GAm4iyC11W.svg)](https://asciinema.org/a/0WDxV0GAm4iyC11W)
 
 [![Пример игры Progression](https://asciinema.org/a/r0MC5Nn33OifwZXa.svg)](https://asciinema.org/a/r0MC5Nn33OifwZXa)
 
