@@ -2,42 +2,32 @@ namespace App;
 
 public class GCD
 {
+    private static readonly Random _random = new();
+    private static string? _correctAnswer;
+
     private const int MinRandomValue = 0;
     private const int MaxRandomValue = 100;
 
-    public static void Play()
+    public static string GameDescription { get => "Find the greatest common divisor of given numbers."; }
+
+    public static string? CorrectAnswer { get => _correctAnswer; }
+
+    public static string GenerateQuestion()
     {
-        Engine.Greet();
-        string? playerName = Engine.AskForName();
+        int number1 = GetValue(_random, MinRandomValue, MaxRandomValue);
+        int number2 = GetValue(_random, MinRandomValue, MaxRandomValue);
 
-        Random random = new();
+        _correctAnswer = BuildCorrectAnswer(number1, number2);
 
-        Console.WriteLine("Find the greatest common divisor of given numbers.");
+        string question = $"{number1} {number2}";
 
-        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
-        {
-            int number1 = GetValue(random, MinRandomValue, MaxRandomValue);
-            int number2 = GetValue(random, MinRandomValue, MaxRandomValue);
-
-            string question = $"{number1} {number2}";
-            Engine.PrintQuestion(question);
-
-            string? answer = Engine.GetAnswer();
-            string correctAnswer = GetCorrectAnswer(number1, number2);
-
-            if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
-            {
-                return;
-            }
-        }
-
-        Engine.PrintCongratulations(playerName);
+        return question;
     }
 
     private static int GetValue(Random random, int minRandomValue, int maxRandomValue) =>
         random.Next(minRandomValue, maxRandomValue);
 
-    private static string GetCorrectAnswer(int number1, int number2)
+    private static string BuildCorrectAnswer(int number1, int number2)
     {
         int gcd = CalculateGcd(number1, number2);
 

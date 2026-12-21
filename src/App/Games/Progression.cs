@@ -2,41 +2,31 @@ namespace App;
 
 public class Progression
 {
+    private static readonly Random _random = new();
+    private static string? _correctAnswer;
+
     private const int MinRandomProgressionLength = 5;
     private const int MaxRandomProgressionLength = 10;
 
-    public static void Play()
+    public static string GameDescription { get => "What number is missing in the progression?"; }
+
+    public static string? CorrectAnswer { get => _correctAnswer; }
+
+    public static string GenerateQuestion()
     {
-        Engine.Greet();
-        string? playerName = Engine.AskForName();
-
-        Random random = new();
-
-        Console.WriteLine("What number is missing in the progression?");
-
-        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
-        {
-            int progressionLength = GetValue(
-                random,
+        int progressionLength = GetValue(
+                _random,
                 MinRandomProgressionLength,
                 MaxRandomProgressionLength + 1
             );
-            int missingValueIndex = GetValue(random, 0, progressionLength);
-            int[] progression = GenerateProgression(random, progressionLength);
+        int missingValueIndex = GetValue(_random, 0, progressionLength);
+        int[] progression = GenerateProgression(_random, progressionLength);
 
-            string question = GenerateQuestion(progression, missingValueIndex);
-            Engine.PrintQuestion(question);
+        _correctAnswer = BuildCorrectAnswer(progression, missingValueIndex);
 
-            string? answer = Engine.GetAnswer();
-            string correctAnswer = GetCorrectAnswer(progression, missingValueIndex);
+        string question = GenerateQuestion(progression, missingValueIndex);
 
-            if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
-            {
-                return;
-            }
-        }
-
-        Engine.PrintCongratulations(playerName);
+        return question;
     }
 
     private static int GetValue(Random random, int minRandomValue, int maxRandomValue) =>
@@ -74,7 +64,7 @@ public class Progression
         return string.Join(' ', progressionStr);
     }
 
-    private static string GetCorrectAnswer(int[] progression, int missingValueIndex)
+    private static string BuildCorrectAnswer(int[] progression, int missingValueIndex)
     {
         int missingValue = progression[missingValueIndex];
         return missingValue.ToString();

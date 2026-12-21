@@ -2,36 +2,27 @@ namespace App;
 
 public class Even
 {
+    private static readonly Random _random = new();
+    private static string? _correctAnswer;
+
     private const int MaxRandomValue = 1000;
 
-    public static void Play()
+    public static string GameDescription { get => "Answer 'yes' if the number is even, otherwise answer 'no'."; }
+
+    public static string? CorrectAnswer { get => _correctAnswer; }
+
+    public static string GenerateQuestion()
     {
-        Engine.Greet();
-        string? playerName = Engine.AskForName();
+        int number = _random.Next(MaxRandomValue);
 
-        Random random = new();
+        _correctAnswer = BuildCorrectAnswer(number);
 
-        Console.WriteLine("Answer 'yes' if the number is even, otherwise answer 'no'.");
+        string question = $"{number}";
 
-        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
-        {
-            int number = random.Next(MaxRandomValue);
-
-            Engine.PrintQuestion(number.ToString());
-
-            string? answer = Engine.GetAnswer();
-            string correctAnswer = GetCorrectAnswer(number);
-
-            if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
-            {
-                return;
-            }
-        }
-
-        Engine.PrintCongratulations(playerName);
+        return question;
     }
 
-    private static string GetCorrectAnswer(int number)
+    private static string BuildCorrectAnswer(int number)
     {
         return number % 2 == 0 ? "yes" : "no";
     }

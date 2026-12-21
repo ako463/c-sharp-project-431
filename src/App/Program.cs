@@ -19,22 +19,12 @@ try
     switch (userInput)
     {
         case "1":
-            Cli.Greet();
-            break;
         case "2":
-            Even.Play();
-            break;
         case "3":
-            Calc.Play();
-            break;
         case "4":
-            GCD.Play();
-            break;
         case "5":
-            Progression.Play();
-            break;
         case "6":
-            Prime.Play();
+            Engine.Play(userInput);
             break;
         case "0":
         default:

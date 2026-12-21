@@ -2,36 +2,26 @@ namespace App;
 
 public class Calc
 {
+    private static readonly Random _random = new();
+    private static string? _correctAnswer;
+
     private const int MaxRandomValue = 100;
 
-    public static void Play()
+    public static string GameDescription { get => "What is the result of the expression?"; }
+    
+    public static string? CorrectAnswer { get =>  _correctAnswer; }
+
+    public static string GenerateQuestion()
     {
-        Engine.Greet();
-        string? playerName = Engine.AskForName();
+        int number1 = GetValue(_random, MaxRandomValue);
+        int number2 = GetValue(_random, MaxRandomValue);
+        char sign = GetSign(_random, MaxRandomValue);
 
-        Random random = new();
+        _correctAnswer = BuildCorrectAnswer(number1, number2, sign);
 
-        Console.WriteLine("What is the result of the expression?");
+        string question = $"{number1} {sign} {number2}";
 
-        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
-        {
-            int number1 = GetValue(random, MaxRandomValue);
-            int number2 = GetValue(random, MaxRandomValue);
-            char sign = GetSign(random, MaxRandomValue);
-
-            string question = $"{number1} {sign} {number2}";
-            Engine.PrintQuestion(question);
-
-            string? answer = Engine.GetAnswer();
-            string correctAnswer = GetCorrectAnswer(number1, number2, sign);
-
-            if (!Engine.IsCorrectAnswer(answer, correctAnswer, playerName))
-            {
-                return;
-            }
-        }
-
-        Engine.PrintCongratulations(playerName);
+        return question;
     }
 
     private static int GetValue(Random random, int maxRandomValue) => random.Next(maxRandomValue);
@@ -53,7 +43,7 @@ public class Calc
         };
     }
 
-    private static string GetCorrectAnswer(int number1, int number2, char sign)
+    private static string BuildCorrectAnswer(int number1, int number2, char sign)
     {
         int returnValue = sign switch
         {
