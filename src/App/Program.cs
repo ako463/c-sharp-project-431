@@ -1,39 +1,42 @@
-﻿// See https://aka.ms/new-console-template for more information
+// See https://aka.ms/new-console-template for more information
 
 using App;
 
-Console.Write(
-    "Please enter the game number and press Enter.\n"
-        + "1 - Greet\n2 - Even\n3 - Calc\n4 - GCD\n5 - Progression\n6 - Prime\n0 - Exit\nYour choice: "
-);
+Console.WriteLine("Please enter the game number and press Enter.");
+Console.WriteLine("1 - Greet");
+Console.WriteLine("2 - Even");
+Console.WriteLine("3 - Calc");
+Console.WriteLine("4 - GCD");
+Console.WriteLine("5 - Progression");
+Console.WriteLine("6 - Prime");
+Console.WriteLine("0 - Exit");
+Console.Write("Your choice: ");
 
 try
 {
     string? userInput = Console.ReadLine();
 
-    int gameNumber = Convert.ToInt32(userInput);
-
-    switch (gameNumber)
+    switch (userInput)
     {
-        case 1:
+        case "1":
             Cli.Greet();
             break;
-        case 2:
+        case "2":
             Even.Play();
             break;
-        case 3:
+        case "3":
             Calc.Play();
             break;
-        case 4:
+        case "4":
             GCD.Play();
             break;
-        case 5:
+        case "5":
             Progression.Play();
             break;
-        case 6:
+        case "6":
             Prime.Play();
             break;
-        case 0:
+        case "0":
         default:
             return;
     }

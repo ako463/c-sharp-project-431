@@ -2,24 +2,24 @@ namespace App;
 
 public class Progression
 {
+    private const int MinRandomProgressionLength = 5;
+    private const int MaxRandomProgressionLength = 10;
+
     public static void Play()
     {
         Engine.Greet();
         string? playerName = Engine.AskForName();
 
-        int minRandomProgressionLength = 5;
-        int maxRandomProgressionLength = 10;
-
         Random random = new();
 
         Console.WriteLine("What number is missing in the progression?");
 
-        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
         {
             int progressionLength = GetValue(
                 random,
-                minRandomProgressionLength,
-                maxRandomProgressionLength + 1
+                MinRandomProgressionLength,
+                MaxRandomProgressionLength + 1
             );
             int missingValueIndex = GetValue(random, 0, progressionLength);
             int[] progression = GenerateProgression(random, progressionLength);

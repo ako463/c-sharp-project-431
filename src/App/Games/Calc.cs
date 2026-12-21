@@ -2,22 +2,22 @@ namespace App;
 
 public class Calc
 {
+    private const int MaxRandomValue = 100;
+
     public static void Play()
     {
         Engine.Greet();
         string? playerName = Engine.AskForName();
 
-        int maxRandomValue = 100;
-
         Random random = new();
 
         Console.WriteLine("What is the result of the expression?");
 
-        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
         {
-            int number1 = GetValue(random, maxRandomValue);
-            int number2 = GetValue(random, maxRandomValue);
-            char sign = GetSign(random, maxRandomValue);
+            int number1 = GetValue(random, MaxRandomValue);
+            int number2 = GetValue(random, MaxRandomValue);
+            char sign = GetSign(random, MaxRandomValue);
 
             string question = $"{number1} {sign} {number2}";
             Engine.PrintQuestion(question);

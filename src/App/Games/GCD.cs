@@ -2,22 +2,22 @@ namespace App;
 
 public class GCD
 {
+    private const int MinRandomValue = 0;
+    private const int MaxRandomValue = 100;
+
     public static void Play()
     {
         Engine.Greet();
         string? playerName = Engine.AskForName();
 
-        int minRandomValue = 0;
-        int maxRandomValue = 100;
-
         Random random = new();
 
         Console.WriteLine("Find the greatest common divisor of given numbers.");
 
-        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
         {
-            int number1 = GetValue(random, minRandomValue, maxRandomValue);
-            int number2 = GetValue(random, minRandomValue, maxRandomValue);
+            int number1 = GetValue(random, MinRandomValue, MaxRandomValue);
+            int number2 = GetValue(random, MinRandomValue, MaxRandomValue);
 
             string question = $"{number1} {number2}";
             Engine.PrintQuestion(question);

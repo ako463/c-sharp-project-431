@@ -4,7 +4,8 @@ public class Engine
 {
     public static void Greet()
     {
-        Console.WriteLine("\nWelcome to the Brain Games!");
+        Console.WriteLine();
+        Console.WriteLine("Welcome to the Brain Games!");
     }
 
     public static string? AskForName()
@@ -18,7 +19,7 @@ public class Engine
         return name;
     }
 
-    public static int GetMaxNumberOfRounds() => 3;
+    public static int MaxNumberOfRounds { get => 3; }
 
     public static void PrintQuestion(string question) => Console.WriteLine($"Question: {question}");
 
@@ -51,10 +52,11 @@ public class Engine
         string? answer,
         string correctAnswer,
         string? playerName
-    ) =>
-        Console.WriteLine(
-            $"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.\nLet's try again, {playerName}!"
-        );
+    )
+    {
+        Console.WriteLine($"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.");
+        Console.Write("Let's try again, {playerName}!");
+    }
 
     public static void PrintCongratulations(string? playerName) =>
         Console.WriteLine($"Congratulations, {playerName}!");

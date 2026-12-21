@@ -2,20 +2,20 @@ namespace App;
 
 public class Prime
 {
+    private const int MaxRandomValue = 100;
+
     public static void Play()
     {
         Engine.Greet();
         string? playerName = Engine.AskForName();
 
-        int maxRandomValue = 100;
-
         Random random = new();
 
         Console.WriteLine("Answer 'yes' if given number is prime. Otherwise answer 'no'.");
 
-        for (int round = 0; round < Engine.GetMaxNumberOfRounds(); round++)
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
         {
-            int number = random.Next(maxRandomValue);
+            int number = random.Next(MaxRandomValue);
             Engine.PrintQuestion(number.ToString());
 
             string? answer = Engine.GetAnswer();
