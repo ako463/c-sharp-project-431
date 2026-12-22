@@ -8,9 +8,15 @@ public class GCD
     private const int MinRandomValue = 0;
     private const int MaxRandomValue = 100;
 
-    public static string GameDescription { get => "Find the greatest common divisor of given numbers."; }
+    public static string GameDescription
+    {
+        get => "Find the greatest common divisor of given numbers.";
+    }
 
-    public static string? CorrectAnswer { get => _correctAnswer; }
+    public static string? CorrectAnswer
+    {
+        get => _correctAnswer;
+    }
 
     public static string GenerateQuestion()
     {

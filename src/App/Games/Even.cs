@@ -7,9 +7,15 @@ public class Even
 
     private const int MaxRandomValue = 1000;
 
-    public static string GameDescription { get => "Answer 'yes' if the number is even, otherwise answer 'no'."; }
+    public static string GameDescription
+    {
+        get => "Answer 'yes' if the number is even, otherwise answer 'no'.";
+    }
 
-    public static string? CorrectAnswer { get => _correctAnswer; }
+    public static string? CorrectAnswer
+    {
+        get => _correctAnswer;
+    }
 
     public static string GenerateQuestion()
     {

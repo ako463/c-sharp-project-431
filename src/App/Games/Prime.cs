@@ -7,9 +7,15 @@ public class Prime
 
     private const int MaxRandomValue = 100;
 
-    public static string GameDescription { get => "Answer 'yes' if given number is prime. Otherwise answer 'no'."; }
+    public static string GameDescription
+    {
+        get => "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
+    }
 
-    public static string? CorrectAnswer { get => _correctAnswer; }
+    public static string? CorrectAnswer
+    {
+        get => _correctAnswer;
+    }
 
     public static string GenerateQuestion()
     {

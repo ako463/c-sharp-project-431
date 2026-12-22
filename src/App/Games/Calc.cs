@@ -7,9 +7,15 @@ public class Calc
 
     private const int MaxRandomValue = 100;
 
-    public static string GameDescription { get => "What is the result of the expression?"; }
-    
-    public static string? CorrectAnswer { get =>  _correctAnswer; }
+    public static string GameDescription
+    {
+        get => "What is the result of the expression?";
+    }
+
+    public static string? CorrectAnswer
+    {
+        get => _correctAnswer;
+    }
 
     public static string GenerateQuestion()
     {

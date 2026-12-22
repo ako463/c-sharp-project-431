@@ -2,7 +2,10 @@ namespace App;
 
 public class Engine
 {
-    public static int MaxNumberOfRounds { get => 3; }
+    public static int MaxNumberOfRounds
+    {
+        get => 3;
+    }
 
     public static void Play(string option)
     {
@@ -15,7 +18,7 @@ public class Engine
         Console.WriteLine(gameDescription);
 
         for (int round = 0; round < MaxNumberOfRounds; round++)
-        {            
+        {
             string question = GenerateQuestion(option);
             PrintQuestion(question);
 
@@ -40,7 +43,7 @@ public class Engine
     private static string GetGameDescription(string option)
     {
         return option switch
-        {            
+        {
             "2" => Even.GameDescription,
             "3" => Calc.GameDescription,
             "4" => GCD.GameDescription,
@@ -76,7 +79,7 @@ public class Engine
         };
     }
 
-    private static Exception CreateGameOptionError(string option) => 
+    private static Exception CreateGameOptionError(string option) =>
         new ArgumentOutOfRangeException(nameof(option), $"Not expected game option: {option}");
 
     private static void Greet()
@@ -96,7 +99,8 @@ public class Engine
         return name;
     }
 
-    private static void PrintQuestion(string question) => Console.WriteLine($"Question: {question}");
+    private static void PrintQuestion(string question) =>
+        Console.WriteLine($"Question: {question}");
 
     private static string? GetAnswer()
     {
@@ -107,14 +111,12 @@ public class Engine
 
     private static void PrintCorrectAnswer() => Console.WriteLine("Correct!");
 
-    private static void PrintWrongAnswer(
-        string? answer,
-        string? correctAnswer,
-        string? playerName
-    )
+    private static void PrintWrongAnswer(string? answer, string? correctAnswer, string? playerName)
     {
-        Console.WriteLine($"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'.");
-        Console.Write("Let's try again, {playerName}!");
+        Console.WriteLine(
+            $"'{answer}' is the wrong answer ;(. The correct answer was '{correctAnswer}'."
+        );
+        Console.WriteLine($"Let's try again, {playerName}!");
     }
 
     private static void PrintCongratulations(string? playerName) =>

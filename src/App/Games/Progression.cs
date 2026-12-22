@@ -8,17 +8,23 @@ public class Progression
     private const int MinRandomProgressionLength = 5;
     private const int MaxRandomProgressionLength = 10;
 
-    public static string GameDescription { get => "What number is missing in the progression?"; }
+    public static string GameDescription
+    {
+        get => "What number is missing in the progression?";
+    }
 
-    public static string? CorrectAnswer { get => _correctAnswer; }
+    public static string? CorrectAnswer
+    {
+        get => _correctAnswer;
+    }
 
     public static string GenerateQuestion()
     {
         int progressionLength = GetValue(
-                _random,
-                MinRandomProgressionLength,
-                MaxRandomProgressionLength + 1
-            );
+            _random,
+            MinRandomProgressionLength,
+            MaxRandomProgressionLength + 1
+        );
         int missingValueIndex = GetValue(_random, 0, progressionLength);
         int[] progression = GenerateProgression(_random, progressionLength);
 
