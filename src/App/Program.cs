@@ -19,6 +19,8 @@ try
     switch (userInput)
     {
         case "1":
+            Cli.Greet();
+            break;
         case "2":
         case "3":
         case "4":
