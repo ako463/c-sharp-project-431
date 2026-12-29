@@ -2,30 +2,33 @@ namespace App;
 
 public class Even
 {
-    private static readonly Random _random = new();
-    private static string? _correctAnswer;
-
     private const int MaxRandomValue = 1000;
-
-    public static string GameDescription
+    private const string GameDescription = "Answer 'yes' if the number is even, otherwise answer 'no'.";
+    
+    public static void Play()
     {
-        get => "Answer 'yes' if the number is even, otherwise answer 'no'.";
+        string[,] rounds = GenerateRounds();
+
+        Engine.Run(GameDescription, rounds);
     }
 
-    public static string? CorrectAnswer
+    private static string[,] GenerateRounds()
     {
-        get => _correctAnswer;
-    }
+        Random random = new();
+        string[,] rounds = new string[Engine.MaxNumberOfRounds, 2];
 
-    public static string GenerateQuestion()
-    {
-        int number = _random.Next(MaxRandomValue);
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
+        {
+            int number = random.Next(MaxRandomValue);
 
-        _correctAnswer = BuildCorrectAnswer(number);
+            string question = $"{number}";
+            string answer = BuildCorrectAnswer(number);
 
-        string question = $"{number}";
+            rounds[round, 0] = question;
+            rounds[round, 1] = answer;
+        }
 
-        return question;
+        return rounds;
     }
 
     private static string BuildCorrectAnswer(int number)

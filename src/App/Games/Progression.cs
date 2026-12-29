@@ -2,49 +2,46 @@ namespace App;
 
 public class Progression
 {
-    private static readonly Random _random = new();
-    private static string? _correctAnswer;
-
     private const int MinRandomProgressionLength = 5;
     private const int MaxRandomProgressionLength = 10;
+    private const string GameDescription = "What number is missing in the progression?";
 
-    public static string GameDescription
+    public static void Play()
     {
-        get => "What number is missing in the progression?";
+        string[,] rounds = GenerateRounds();
+
+        Engine.Run(GameDescription, rounds);
     }
 
-    public static string? CorrectAnswer
+    private static string[,] GenerateRounds()
     {
-        get => _correctAnswer;
+        Random random = new();
+
+        string[,] rounds = new string[Engine.MaxNumberOfRounds, 2];
+
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
+        {
+            int progressionLength = random.Next(MinRandomProgressionLength, MaxRandomProgressionLength + 1);
+            int missingValueIndex = random.Next(0, progressionLength);
+            int[] progression = GenerateProgression(random, progressionLength);
+
+            string question = GenerateQuestion(progression, missingValueIndex);
+            string answer = BuildCorrectAnswer(progression, missingValueIndex);
+
+            rounds[round, 0] = question;
+            rounds[round, 1] = answer;
+        }
+
+        return rounds;
     }
-
-    public static string GenerateQuestion()
-    {
-        int progressionLength = GetValue(
-            _random,
-            MinRandomProgressionLength,
-            MaxRandomProgressionLength + 1
-        );
-        int missingValueIndex = GetValue(_random, 0, progressionLength);
-        int[] progression = GenerateProgression(_random, progressionLength);
-
-        _correctAnswer = BuildCorrectAnswer(progression, missingValueIndex);
-
-        string question = GenerateQuestion(progression, missingValueIndex);
-
-        return question;
-    }
-
-    private static int GetValue(Random random, int minRandomValue, int maxRandomValue) =>
-        random.Next(minRandomValue, maxRandomValue);
 
     private static int[] GenerateProgression(Random random, int progressionLength)
     {
         int minRandomValue = 1;
         int maxStartValue = 20;
         int maxStep = 10;
-        int startValue = GetValue(random, minRandomValue, maxStartValue);
-        int step = GetValue(random, minRandomValue, maxStep);
+        int startValue = random.Next(minRandomValue, maxStartValue);
+        int step = random.Next(minRandomValue, maxStep);
 
         int[] progression = new int[progressionLength];
         for (int index = 0; index < progressionLength; index++)

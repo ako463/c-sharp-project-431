@@ -22,11 +22,19 @@ try
             Cli.Greet();
             break;
         case "2":
+            Even.Play();
+            break;
         case "3":
+            Calc.Play(); 
+            break;
         case "4":
+            GCD.Play();
+            break;
         case "5":
+            Progression.Play();
+            break;
         case "6":
-            Engine.Play(userInput);
+            Prime.Play();
             break;
         case "0":
         default:

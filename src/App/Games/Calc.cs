@@ -2,40 +2,44 @@ namespace App;
 
 public class Calc
 {
-    private static readonly Random _random = new();
-    private static string? _correctAnswer;
-
     private const int MaxRandomValue = 100;
+    private const string GameDescription = "What is the result of the expression?";
 
-    public static string GameDescription
+    public static void Play()
     {
-        get => "What is the result of the expression?";
+        string[,] rounds = GenerateRounds();
+
+        Engine.Run(GameDescription, rounds);
     }
 
-    public static string? CorrectAnswer
+    private static string[,] GenerateRounds()
     {
-        get => _correctAnswer;
+        Random random = new();
+
+        string[,] rounds = new string[Engine.MaxNumberOfRounds, 2];
+
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
+        {
+            int number1 = random.Next(MaxRandomValue);
+            int number2 = random.Next(MaxRandomValue);      
+            
+            int signSelection = random.Next(MaxRandomValue);
+            char sign = GetSign(signSelection);
+
+            string question = $"{number1} {sign} {number2}";
+            string answer = BuildCorrectAnswer(number1, number2, sign);
+            
+            rounds[round, 0] = question;
+            rounds[round, 1] = answer;
+        }
+
+        return rounds;
     }
 
-    public static string GenerateQuestion()
-    {
-        int number1 = GetValue(_random, MaxRandomValue);
-        int number2 = GetValue(_random, MaxRandomValue);
-        char sign = GetSign(_random, MaxRandomValue);
-
-        _correctAnswer = BuildCorrectAnswer(number1, number2, sign);
-
-        string question = $"{number1} {sign} {number2}";
-
-        return question;
-    }
-
-    private static int GetValue(Random random, int maxRandomValue) => random.Next(maxRandomValue);
-
-    private static char GetSign(Random random, int maxRandomValue)
+    private static char GetSign(int signSelectionValue)
     {
         int numberOfSigns = 3;
-        int value = random.Next(maxRandomValue) % numberOfSigns;
+        int value = signSelectionValue % numberOfSigns;
 
         return value switch
         {

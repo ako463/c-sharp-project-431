@@ -2,30 +2,35 @@ namespace App;
 
 public class Prime
 {
-    private static readonly Random _random = new();
-    private static string? _correctAnswer;
-
     private const int MaxRandomValue = 100;
+    private const string GameDescription = "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
 
-    public static string GameDescription
+    public static void Play()
     {
-        get => "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
+
+        string[,] rounds = GenerateRounds();
+
+        Engine.Run(GameDescription, rounds);
     }
 
-    public static string? CorrectAnswer
+    private static string[,] GenerateRounds()
     {
-        get => _correctAnswer;
-    }
+        Random random = new();
 
-    public static string GenerateQuestion()
-    {
-        int number = _random.Next(MaxRandomValue);
+        string[,] rounds = new string[Engine.MaxNumberOfRounds, 2];
 
-        _correctAnswer = BuildCorrectAnswer(number);
+        for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
+        {
+            int number = random.Next(MaxRandomValue);
 
-        string question = $"{number}";
+            string question = $"{number}";
+            var answer = BuildCorrectAnswer(number);
 
-        return question;
+            rounds[round, 0] = question;
+            rounds[round, 1] = answer;
+        }
+
+        return rounds;
     }
 
     private static string BuildCorrectAnswer(int number)
