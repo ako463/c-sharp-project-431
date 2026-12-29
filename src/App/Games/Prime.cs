@@ -3,11 +3,11 @@ namespace App;
 public class Prime
 {
     private const int MaxRandomValue = 100;
-    private const string GameDescription = "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
+    private const string GameDescription =
+        "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
 
     public static void Play()
     {
-
         string[,] rounds = GenerateRounds();
 
         Engine.Run(GameDescription, rounds);

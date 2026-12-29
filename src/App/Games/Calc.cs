@@ -21,14 +21,14 @@ public class Calc
         for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
         {
             int number1 = random.Next(MaxRandomValue);
-            int number2 = random.Next(MaxRandomValue);      
-            
+            int number2 = random.Next(MaxRandomValue);
+
             int signSelection = random.Next(MaxRandomValue);
             char sign = GetSign(signSelection);
 
             string question = $"{number1} {sign} {number2}";
             string answer = BuildCorrectAnswer(number1, number2, sign);
-            
+
             rounds[round, 0] = question;
             rounds[round, 1] = answer;
         }

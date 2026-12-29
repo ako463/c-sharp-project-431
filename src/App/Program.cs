@@ -25,7 +25,7 @@ try
             Even.Play();
             break;
         case "3":
-            Calc.Play(); 
+            Calc.Play();
             break;
         case "4":
             GCD.Play();

@@ -3,8 +3,9 @@ namespace App;
 public class Even
 {
     private const int MaxRandomValue = 1000;
-    private const string GameDescription = "Answer 'yes' if the number is even, otherwise answer 'no'.";
-    
+    private const string GameDescription =
+        "Answer 'yes' if the number is even, otherwise answer 'no'.";
+
     public static void Play()
     {
         string[,] rounds = GenerateRounds();

@@ -21,7 +21,10 @@ public class Progression
 
         for (int round = 0; round < Engine.MaxNumberOfRounds; round++)
         {
-            int progressionLength = random.Next(MinRandomProgressionLength, MaxRandomProgressionLength + 1);
+            int progressionLength = random.Next(
+                MinRandomProgressionLength,
+                MaxRandomProgressionLength + 1
+            );
             int missingValueIndex = random.Next(0, progressionLength);
             int[] progression = GenerateProgression(random, progressionLength);
 

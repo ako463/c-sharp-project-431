@@ -3,12 +3,11 @@ namespace App;
 public class GCD
 {
     private const int MinRandomValue = 0;
-    private const int MaxRandomValue = 100;    
+    private const int MaxRandomValue = 100;
     private const string GameDescription = "Find the greatest common divisor of given numbers.";
 
     public static void Play()
     {
-
         string[,] rounds = GenerateRounds();
 
         Engine.Run(GameDescription, rounds);
